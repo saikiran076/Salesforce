@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>CaseSlaService</members>
+        <members>CaseSlaDashboardController</members>
+        <members>CaseSlaServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>CaseSlaTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>Case.First_Response_Due__c</members>
+        <members>Case.Resolution_Due__c</members>
+        <members>Case_SLA_Policy__mdt</members>
+        <members>Case_SLA_Policy__mdt.Active__c</members>
+        <members>Case_SLA_Policy__mdt.Priority__c</members>
+        <members>Case_SLA_Policy__mdt.Response_Minutes__c</members>
+        <members>Case_SLA_Policy__mdt.Resolution_Minutes__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Case_SLA_Policy.High_Priority</members>
+        <members>Case_SLA_Policy.Medium_Priority</members>
+        <members>Case_SLA_Policy.Low_Priority</members>
+        <name>CustomMetadata</name>
+    </types>
+    <types>
+        <members>caseSlaDashboard</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>66.0</version>
+</Package>
