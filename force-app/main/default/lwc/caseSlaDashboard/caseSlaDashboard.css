@@ -1,0 +1,27 @@
+:host {
+    display: block;
+}
+.metric-card {
+    min-height: 5.5rem;
+    padding: 1rem;
+    border: 1px solid #dddbda;
+    border-radius: 0.5rem;
+    background: #f8f9fb;
+}
+.metric-danger {
+    border-left: 4px solid #ba0517;
+}
+.metric-warning {
+    border-left: 4px solid #fe9339;
+}
+.metric-label {
+    color: #444;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.metric-value {
+    margin-top: 0.25rem;
+    color: #181818;
+    font-size: 1.8rem;
+    font-weight: 700;
+}

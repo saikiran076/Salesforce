@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Case SLA Overview" icon-name="standard:service_appointment">
+        <template if:true={summary.data}>
+            <div class="slds-grid slds-wrap slds-gutters_small slds-p-around_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <article class="metric-card">
+                        <p class="metric-label">Open Cases</p>
+                        <p class="metric-value">{summary.data.openCases}</p>
+                    </article>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <article class="metric-card metric-danger">
+                        <p class="metric-label">Overdue</p>
+                        <p class="metric-value">{summary.data.overdueCases}</p>
+                    </article>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <article class="metric-card metric-warning">
+                        <p class="metric-label">Due in 2 Hours</p>
+                        <p class="metric-value">{summary.data.dueSoonCases}</p>
+                    </article>
+                </div>
+            </div>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <h2 class="slds-text-heading_small slds-m-bottom_small">Cases Requiring Attention</h2>
+                <template if:true={hasCases}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={rows}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:false={hasCases}>
+                    <p class="slds-text-color_weak">No open Cases with an SLA deadline were found.</p>
+                </template>
+            </div>
+        </template>
+        <template if:true={summary.error}>
+            <div class="slds-p-around_medium">
+                <p class="slds-text-color_error">Unable to load SLA metrics. Check Apex class access and try again.</p>
+            </div>
+        </template>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading SLA metrics" size="small"></lightning-spinner>
+        </template>
+    </lightning-card>
+</template>

@@ -13,42 +13,30 @@ Support teams need consistent response and resolution targets. Hard-coded time l
 - `CaseSlaDashboardController` exposes open, overdue, and due-soon counts plus the next Cases requiring attention.
 - `caseSlaDashboard` displays the metrics in Lightning Experience.
 
-## Metadata included
+## Included metadata
 - Case fields: `First_Response_Due__c`, `Resolution_Due__c`
 - Custom Metadata Type: `Case_SLA_Policy__mdt`
-- Sample policies:
-  - High: 60 response minutes / 480 resolution minutes
-  - Medium: 240 / 1,440
-  - Low: 480 / 2,880
-- Apex trigger, service, dashboard controller, and tests
-- LWC dashboard
+- Sample policies: High (60/480 minutes), Medium (240/1,440), Low (480/2,880)
+- Apex trigger, service, dashboard controller, tests, and LWC
 
 ## Deploy
-From the repository root:
-
-```bash
-sf project deploy start --manifest manifest/package.xml --target-org YOUR_ORG_ALIAS
-sf apex run test --class-names CaseSlaServiceTest --target-org YOUR_ORG_ALIAS --result-format human
-```
-
-Or deploy the project source folder:
-
 ```bash
 sf project deploy start --source-dir force-app --target-org YOUR_ORG_ALIAS
+sf apex run test --class-names CaseSlaServiceTest --target-org YOUR_ORG_ALIAS --result-format human
 ```
 
 ## Configure
 1. Confirm the org has a default Business Hours record (Setup → Business Hours).
 2. Review the sample Custom Metadata policy targets and adapt them to your support agreement.
 3. Add the dashboard component to a Lightning App, Home, or Record page in Lightning App Builder.
-4. Grant the intended support users access to the Apex classes and Case fields.
+4. Grant intended support users access to the Apex classes and Case fields.
 5. Review field-level security and record sharing before production use.
 
 ## Design notes
-- Trigger logic is kept thin; business rules live in a service class.
-- Custom Metadata makes the priority targets deployable and admin-maintainable.
-- The service is bulk-safe and does not perform SOQL or DML inside record loops.
-- Tests cover insert, priority-change recalculation, and no-reset behavior.
+- Trigger logic is thin; business rules live in a service class.
+- Custom Metadata makes priority targets deployable and admin-maintainable.
+- The service is bulk-safe and avoids SOQL/DML in record loops.
+- Tests cover insert, priority-change recalculation, no-reset behavior, and dashboard summary.
 
 ## Production considerations
 This is a demonstration baseline, not a complete enterprise SLA product. Add milestone handling, pause/resume rules, holiday calendars, entitlement-specific policies, field-level security review, and monitoring to match a real org's service contract.
